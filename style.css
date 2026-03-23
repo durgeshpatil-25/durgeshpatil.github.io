@@ -1,0 +1,737 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+    background-color: black;
+    color: white;
+}
+
+header{
+    margin-top: 0px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 9%;
+    background-color: black;
+    filter: drop-shadow(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: bold;
+    
+    background: linear-gradient(270deg, 
+        red, orange, yellow, green, cyan, blue, violet, red);
+        
+    background-size: 800% 800%;
+    
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: rgbFlow 6s linear infinite;
+}
+
+/* Animation */
+@keyframes rgbFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+nav a{
+    font-size: 1.8rem;
+    color: white;
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+nav a:hover {
+    color: cyan; /* hover color */
+}
+
+/* Active section color */
+nav a.active {
+    color: cyan;  /* always visible for active section */
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px; /* button ke niche */
+    width: 100%;
+    height: 3px; /* line ki height */
+    background-color: rgb(255, 213, 86); /* same as text color */
+    border-radius: 2px; /* thoda rounded effect */
+}
+/* nav a:hover,
+nav a.active{
+    color: #ff9e0d;
+    border-bottom: 3px solid #b74b4b;
+} */
+
+@media(max-width:995px){
+    nav{
+        position: absolute;
+        display: none;
+        top: 0;
+        right: 0;
+        width: 40%;
+        border-left: 3px solid #b74b4b;
+        border-bottom: 3px solid #b74b4b;
+        border-bottom-left-radius: 2rem;
+        padding: 1rem solid;
+        background-color: #161616;
+        border-top: 0.1rem solid rgba(0,0,0,0.1);
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    nav a{
+        display: block;
+        font-size: 2rem;
+        margin: 3rem 0;
+    }
+
+    nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.5rem solid #b74b4b;
+    }
+}
+
+section{
+    min-height: 100vh;
+    padding: 5rem 9% 5rem;
+}
+
+.home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+    background-color: black;
+}
+
+.home .home-content h1{
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+span{
+    color: #fcbc1c;
+}
+
+.home-content h3{
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.home-content p{
+    font-size: 1.6rem;
+}
+
+.home-img{
+    border-radius: 50%;
+}
+
+.home-img img{
+    position: relative;
+    width: 32vw;
+    border-radius: 50%;
+    box-shadow: 0 0 25px solid #b74b4b;
+    cursor: pointer;
+    transition: 0.2s linear;
+}
+
+.home-img img:hover{
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.social-icons a{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    background-color: transparent;
+    border: 0.2rem solid #ebbe0b;
+    font-size: 2rem;
+    border-radius: 50%;
+    margin: 3rem 1.5rem 3rem 0;
+    transition: 0.3s ease;
+    color: #e9b60c;
+}
+
+.social-icons a:hover{
+    color: black;
+    transform: scale(1.3) translateY(-5px);
+    background-color: #E1306C;
+    box-shadow: 0  0 25px #ffb909;
+}
+
+.btn{
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background-color: black;
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    color: #faa506;
+    letter-spacing: 0.3rem;
+    font-weight: 600;
+    border: 2px solid #ffc800;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.btn:hover{
+    transform: scale3d(1.03);
+    background-color: #ffc515;
+    color: black;
+    box-shadow: 0 0 25px #b74b4b;
+}
+
+.typing-text{
+    font-size: 34px;
+    font-weight: 600;
+    min-width: 280px;
+}
+
+.typing-text span{
+    position: relative;
+}
+
+.typing-text span::before{
+    content: "software Developer";
+    color: #f7bf08;
+    animation: words 20s infinite;
+}
+
+.typing-text span::after{
+    content: "";
+    background-color: black;
+    position: absolute;
+    width: calc(100% + 8px);
+    height: 100%;
+    border-left: 3px solid black;
+    right: -8;
+    animation: cursor 0.6s infinite;
+}
+
+@keyframes cursor{
+    to{
+        border-left: 3px solid #ffc60b;
+    }
+}
+
+@keyframes words{
+    0%, 20%{
+        content: "Data Analyst";
+    }
+    21%, 40%{
+        content: "Python Programer";
+    }
+    41%, 60%{
+        content: "Power BI";
+    }
+    61%, 80%{
+        content: "Youtuber";
+    }
+   
+}
+
+@media (max-width: 1000px){
+    .home{
+        gap: 4rem;
+    }
+}
+
+@media(max-width:995px){
+    .home{
+        flex-direction: column;
+        margin: 5rem 4rem;
+    }
+
+    .home .home-content h3{
+        font-size: 2.5rem;
+    }
+
+    .home-content h1{
+        font-size: 5rem;
+    }
+
+    .home-img img{
+        width: 70vw;
+        margin-top: 4rem;
+    }
+}
+
+.services {
+    padding: 80px 10% ;
+    background: #000;
+    color: #fff;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: #ffaa00;
+}
+
+.services-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.service-box {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    width: 280px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.service-box i {
+    font-size: 40px;
+    color: #ff9500;
+    margin-bottom: 15px;
+}
+
+.service-box h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.service-box p {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.service-box:hover {
+    transform: translateY(-10px);
+    border: 1px solid #ff0000;
+}
+
+.skills {
+    padding: 80px 10%;
+    background: #000;
+    color: #fff;
+}
+
+.skills-container {
+    display: grid;
+    gap: 20px;
+}
+
+.skill-box h3 {
+    margin-bottom: 5px;
+}
+
+.progress {
+    width: 100%;
+    height: 8px;
+    background: #222;
+    border-radius: 10px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #ff0000;
+    border-radius: 10px;
+}
+
+.education {
+    padding: 110px 10%;
+    background: #0a0a0a;
+    color: white;
+}
+
+.education:last-child {
+    padding-bottom: 400px;
+}
+
+.heading {
+    text-align: center;
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.heading span {
+    color: cyan;
+}
+
+/* Container */
+.education-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+}
+
+/* Box */
+.education-box {
+    position: relative; /* 🔥 important */
+    overflow: hidden;   /* 🔥 important */
+    background: #111;
+    padding: 70px;
+    font-size: 15px;
+    width: 450px;
+    border-radius: 10px;
+    transition: 0.4s;
+    border: 1px solid #222;
+}
+
+/* 🔥 IMAGE LAYER */
+.education-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: 0.5s;
+    z-index: 0;
+}
+
+/* 🔥 DARK OVERLAY */
+.education-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    opacity: 0;
+    transition: 0.5s;
+    z-index: 1;
+}
+
+/* 🔥 HOVER EFFECT */
+.education-box:hover {
+    transform: translateY(-10px);
+    border: 2px solid transparent;
+    background: linear-gradient(#111, #111) padding-box,
+                linear-gradient(270deg, red, blue, green) border-box;
+}
+
+/* IMAGE SHOW */
+.education-box:hover::before {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.education-box:hover::after {
+    opacity: 1;
+}
+
+/* TEXT ABOVE IMAGE */
+.education-box * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Year */
+.year {
+    color: gray;
+    margin: 10px 0;
+}
+
+/* 🔥 DIFFERENT IMAGES FOR EACH BOX */
+.education-box:nth-child(1)::before {
+    background: url('collage.png') center/cover no-repeat;
+}
+
+.education-box:nth-child(2)::before {
+    background: url('collage2.png') center/cover no-repeat;
+}
+
+.education-box:nth-child(3)::before {
+    background: url('school.png') center/cover no-repeat;
+}
+
+.projects {
+    padding: 80px 10%;
+    background: #0a0a0a;
+    color: white;
+    text-align: center;
+}
+
+.projects .heading {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+
+.projects .heading span {
+    color: cyan;
+}
+
+.projects-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.project-box {
+    background: #111;
+    padding: 50px;
+    width: 450px;
+    border-radius: 10px;
+    border: 1px solid #222;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.project-box:hover {
+    transform: translateY(-10px);
+    border-color: cyan;
+}
+
+.project-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.project-box h3 {
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+.project-box p {
+    font-size: 16px;
+    color: #ccc;
+}
+
+.certificates {
+    padding: 80px 10%;
+    background: #0a0a0a;
+    color: white;
+    text-align: center;
+}
+
+.certificates .heading {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+
+.certificates .heading span {
+    color: cyan;
+}
+
+.certificates-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.certificate-box {
+    background: #111;
+    padding: 60px;
+    width: 450px;
+    border-radius: 10px;
+    border: 1px solid #222;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.certificate-box:hover {
+    transform: translateY(-8px);
+    border-color: cyan;
+    box-shadow: 0 0 15px cyan;
+}
+
+.certificate-box img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.certificate-box h3 {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.certificate-box p {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.contact {
+    padding: 60px 10%;
+    background: #000;
+    color: white;
+    text-align: center;
+}
+
+.heading {
+    font-size: 50px;
+    font-weight: bold;
+}
+
+.sub-text {
+    color: lime;
+    margin-bottom: 50px;
+}
+
+.contact {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 100px 10%;
+    position: relative;
+}
+
+/* Main Heading */
+.main-heading {
+    font-size: 60px;
+    font-weight: bold;
+    z-index: 2;
+    position: relative;
+}
+
+/* Big Background Text */
+.bg-text {
+    font-size: 150px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.05);
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Sub text */
+.sub-text {
+    color: #b4ff00;
+    margin-top: 10px;
+}
+
+/* Row */
+.contact-row {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 90px;
+    flex-wrap: wrap;
+}
+
+/* Item */
+.contact-item {
+    text-align: center;
+}
+
+/* Circle Icon */
+.icon-circle {
+    width: 120px;
+    height: 120px;
+    background: #111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.icon-circle i {
+    color: #f7b733;
+    font-size: 50px;
+}
+
+/* Arrow */
+.contact-item::after {
+    content: "›";
+    color: #888;
+    display: block;
+    margin: 15px 0;
+}
+
+/* White Button Box */
+.btn-box {
+    background: #ddd;
+    color: #000;
+    padding: 10px 40px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Email */
+.email-text {
+    margin-top: 30px;
+    color: #ccc;
+}
+
+/* Social */
+.social {
+    margin-top: 50px;
+}
+
+.social span {
+    margin-right: 25px;
+}
+
+.social a {
+    display: inline-block;
+    margin: 0 8px;
+    width: 60px;
+    height: 45px;
+    background: #111;
+    border-radius: 50%;
+    line-height: 40px;
+    color: white;
+    transition: 0.3s;
+    font-size: 30px;
+}
+
+.social a:hover {
+    color: cyan;
+    box-shadow: 0 0 10px cyan;
+}
+
+
